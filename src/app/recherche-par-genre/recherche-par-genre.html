@@ -1,0 +1,42 @@
+<div class="container">
+    <div class="col-sm-4 col-md-4 col-lg-4 mb-4"> <label>Genres </label> 
+        <select
+            class="form-control form-control-lg" id="IdGenre" name="IdGenre" [(ngModel)]= "IdGenre"
+            (change)="onChange()"> @for(cat of genres;track cat.idGenre) { <option value="{{cat.idGenre}}">
+                {{cat.nomGenre}} </option> } </select> </div>
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table>
+                @if(evenements.length>0){
+                <tr>
+                    <th>N:</th>
+                    <th>Id</th>
+                    <th>Nom</th>
+                    <th>Lieu</th>
+                    <th>Date de l'Événement</th>
+                    <th>Organisateur</th>
+                    <th>Genre</th>
+                </tr>
+                }
+                @for (evenement of evenements; track evenement.idEvenement ;let index=$index) {
+                <tbody>
+                    <tr>
+                        <td>{{$index+1}}</td>
+                        <td>{{evenement.idEvenement}}</td>
+                        <td>{{evenement.nomEvenement}}</td>
+                        <td>{{evenement.lieu}}</td>
+                        <td>{{evenement.dateEvenement | date :'dd/MM/yyyy'}}</td>
+                        <td>{{evenement.organisateur}}</td>
+                        <td>{{evenement.Genre.nomGenre}}</td>
+                        @if(auth.isAdmin()) {
+                        <td><a class="btn btn-danger" (click)="supprimerEvenement(evenement)">Supprimer</a></td>
+                        <td><a class="btn btn-success"
+                                [routerLink]="['/updateEvenement',evenement.idEvenement]">Modifier</a></td>
+                        }
+                    </tr>
+                </tbody> }
+                @empty { <h1>Aucun produit trouvé !</h1> }
+            </table>
+        </div>
+    </div>
+</div>

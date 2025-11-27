@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table *ngIf="evenements.length > 0" class="table table-striped">
+        <thead>
+          <tr>
+            <th>N:</th>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Lieu</th>
+            <th>Date de l'Événement</th>
+            <th>Organisateur</th>
+            <th>Genre</th>
+            <th>Email</th>
+            <th *ngIf="auth.isAdmin()">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let evenement of evenements; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ evenement.idEvenement }}</td>
+            <td>{{ evenement.nomEvenement }}</td>
+            <td>{{ evenement.lieu }}</td>
+            <td>{{ evenement.dateEvenement | date:'dd/MM/yyyy' }}</td>
+            <td>{{ evenement.organisateur }}</td>
+            <td>{{ evenement.Genre?.nomGenre }}</td>
+            <td>{{ evenement.email }}</td>
+            <td *ngIf="auth.isAdmin()">
+              <button class="btn btn-danger" (click)="supprimerEvenement(evenement)">Supprimer</button>
+              <button class="btn btn-success" [routerLink]="['/updateEvenement', evenement.idEvenement]">Modifier</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h1 *ngIf="evenements.length === 0">Aucun produit trouvé !</h1>
+    </div>
+  </div>
+</div>
